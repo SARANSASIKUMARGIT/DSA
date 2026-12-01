@@ -52,11 +52,68 @@ public:
     }
     
     void put(int key, int value) {
+        ListNode* targetNode=nullptr;
         if(map[key])
         {
-            Node* targetNode=map[key];
+            targetNode=map[key];
             targetNode->val = key;
-            
+        }
+        if(targetNode==nullptr)
+        {
+            targetNode= new Node;
+            tagetNode->val = value
+            targetNode->prev=nullptr;
+            targetNode->next=nullptr;
+            map[key]=targetNode;
+            if(currentLoad+1 <=capacity)
+            {
+                endNode->next=targetNode;
+                targetNode->prev=endNode;
+                targetNode->next=nullptr;
+                endNode=targetNode;
+                ++currentLoad;
+            }
+            else
+            {
+                if(startNode!=endNode)
+                {
+                    if(startNode==LRUCache)
+                    {   
+                        Node* temp=startNode;
+                        LRUCache=LRUCache->next;
+                        startNode=targetNode;
+                        targetNode->next=LRUCache;
+                        LRUCache->prev=targetNode;
+                        delete temp;
+                    }
+                    else if(endNode==LRUNode)
+                    {
+                        Node* temp=endNode;
+                        (endNode->prev)->next=targetNode;
+                        targetNode->prev=(endNode->prev);
+                        endNode = targetNode;
+                        LRUNode=startNode;
+                        delete temp;
+                    }
+                    else
+                    {
+                        Node* temp=LRUNode;
+                        (LRUNode->prev)->next=LRUNode->next;
+                        targetNode->prev=LRUNode->prev;
+                        targetNode->next=LRUNode->next;
+                        (LRUNode->next)->prev=targetNode;
+                        LRUNode=LRUNode->next;
+                        delete temp;
+                    }
+                    
+                }
+                else
+                {
+                    LRUCache = targetNode;
+                    startNode=targetNode;
+                    endNode = targetNode;
+                }
+            }
         }
     }
 };
