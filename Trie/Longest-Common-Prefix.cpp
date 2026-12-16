@@ -6,9 +6,11 @@ public:
         bool isLeafNode=true;
     };
     string longestCommonPrefix(vector<string>& strs) {
-        if(strs.size()==0 || strs.size()==1)
+        if(strs.size()==0)
             return "";
-        string commonPrefix="",tempCommonPrefix="";
+        if(strs.size()==1)
+            return strs[0];
+        string commonPrefix=strs[0],tempCommonPrefix="";
         struct TrieNode* root = new TrieNode();
         root->isLeafNode=false;
         struct TrieNode* tempNode = root;
@@ -31,8 +33,21 @@ public:
                 {
                     if(!isChainBreak)
                         tempCommonPrefix+=currentStr[j];
+                    tempNode = tempNode->links[currentStr[j]-'a'];
+                }
+                else
+                {
+                    isChainBreak=true;
+                    tempNode->links[currentStr[j]-'a'] = new TrieNode();
+                    tempNode->isLeafNode = false;
+                    tempNode=tempNode->links[currentStr[j]-'a'];
                 }
             }
+            if((commonPrefix.length()==0 && i==1) || commonPrefix.length()>tempCommonPrefix.length())
+                commonPrefix=tempCommonPrefix;
+
         }
+
+        return commonPrefix;
     }
 };
