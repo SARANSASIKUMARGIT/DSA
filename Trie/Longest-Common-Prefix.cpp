@@ -26,22 +26,15 @@ public:
             string currentStr=strs[i];
             tempCommonPrefix="";
             tempNode=root;
-            bool isChainBreak=false;
             for(int j=0;j<currentStr.length();++j)
             {
                 if(tempNode->links[currentStr[j]-'a'])
                 {
-                    if(!isChainBreak)
-                        tempCommonPrefix+=currentStr[j];
+                    tempCommonPrefix+=currentStr[j];
                     tempNode = tempNode->links[currentStr[j]-'a'];
                 }
                 else
-                {
-                    isChainBreak=true;
-                    tempNode->links[currentStr[j]-'a'] = new TrieNode();
-                    tempNode->isLeafNode = false;
-                    tempNode=tempNode->links[currentStr[j]-'a'];
-                }
+                    break;
             }
             if((commonPrefix.length()==0 && i==1) || commonPrefix.length()>tempCommonPrefix.length())
                 commonPrefix=tempCommonPrefix;
