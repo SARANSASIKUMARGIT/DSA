@@ -19,40 +19,28 @@ SPACE COMPLEXITY : O(P*n) where P=Number of Path having targetSum,
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
+
 class Solution {
 public:
-    vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
+    void pathSum2(TreeNode* root,int targetSum,vector<int>& path,vector<vector<int>>& res)
+    {
         if(root==nullptr)
-            return vector<vector<int>>{};
+            return;
+        path.push_back(root->val);
         if(!root->left && !root->right)
         {
-            if(root->val == targetSum)
-                return vector<vector<int>>{{root->val}};
-            return vector<vector<int>>{};
+            if(root->val==targetSum)
+                res.push_back(path);
         }
-        vector<vector<int>> leftSumArray = pathSum(root->left, targetSum-(root->val));
-        vector<vector<int>> rightSumArray = pathSum(root->right, targetSum-(root->val));
+        pathSum2(root->left,targetSum-(root->val),path,res);
+        pathSum2(root->right,targetSum-(root->val),path,res);
+        path.pop_back();
+    }
+    vector<vector<int>> pathSum(TreeNode* root, int targetSum) {
         vector<vector<int>> res;
-        if(leftSumArray.size())
-        {
-            for(int i=0;i<leftSumArray.size();++i)
-            {
-                leftSumArray[i].insert(leftSumArray[i].begin(),root->val);
-                res.push_back(leftSumArray[i]);
-            }
-        }
-        if(rightSumArray.size())
-        {
-            for(int i=0;i<rightSumArray.size();++i)
-            {
-                rightSumArray[i].insert(rightSumArray[i].begin(),root->val);
-                res.push_back(rightSumArray[i]);
-            }
-        }
-        //leftSumArray.clear();
-        //rightSumArray.clear();
+        vector<int> path;
+        pathSum2(root,targetSum,path,res);
 
         return res;
-            
     }
 };
